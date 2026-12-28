@@ -8,10 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/usuarios")
-@RequiredArgsConstructor
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -28,7 +27,7 @@ public class UsuarioController {
         return  ResponseEntity.ok(idAchado);
     }
 
-    @PostMapping("/criar")
+    @PostMapping()
     public ResponseEntity<Usuario> criarUsuario(@RequestBody Usuario usuario){
         Usuario novoUsuario = usuarioService.criarUsuario(usuario);
 

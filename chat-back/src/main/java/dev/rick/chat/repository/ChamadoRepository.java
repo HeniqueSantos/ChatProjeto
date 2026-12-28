@@ -7,4 +7,6 @@ import java.util.List;
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
     List<Chamado> findByStatus(Chamado.StatusChamado status);
     List<Chamado> findByClienteId(Long clienteId);
+
+    List<Chamado> id(Long id);
 }
