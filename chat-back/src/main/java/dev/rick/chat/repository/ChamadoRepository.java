@@ -1,0 +1,10 @@
+package dev.rick.chat.repository;
+
+import dev.rick.chat.entity.Chamado;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
+    List<Chamado> findByStatus(Chamado.StatusChamado status);
+    List<Chamado> findByClienteId(Long clienteId);
+}
